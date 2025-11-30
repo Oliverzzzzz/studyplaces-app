@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js"></script>
+</head>
+
+<body>
+<header>Favorites</header>
+
+<div id="favorites-container"></div>
+
+<script>
+let fav = JSON.parse(localStorage.getItem("favorites")) || [];
+
+if (fav.length === 0) {
+  document.getElementById("favorites-container").innerHTML = `
+    <div class="card">
+      <p>You haven’t added any favorites yet.</p>
+    </div>`;
+} else {
+  fav.forEach(id => {
+    const place = studyPlaces.find(p => p.id === id);
+
+    document.getElementById("favorites-container").innerHTML += `
+      <div class="card">
+        <img src="${place.img}">
+        <h3>${place.name}</h3>
+        <p>${place.noise} · ${place.crowdedness} Crowdedness</p>
+
+        <a href="details.html?id=${place.id}">
+          <button>View Details</button>
+        </a>
+      </div>
+    `;
+  });
+}
+</script>
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="list.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+</body>
+</html>

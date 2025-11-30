@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Places List</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js"></script>
+</head>
+
+<body>
+<header>Study Places</header>
+
+<div id="list-container"></div>
+
+<script>
+studyPlaces.forEach(place => {
+  document.getElementById("list-container").innerHTML += `
+    <div class="card">
+      <img src="${place.img}">
+      <h3>${place.name}</h3>
+      <p>${place.noise} · ${place.crowdedness} Crowdedness</p>
+      <a href="details.html?id=${place.id}">
+        <button>View Details</button>
+      </a>
+    </div>`;
+});
+</script>
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="list.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+</body>
+</html>

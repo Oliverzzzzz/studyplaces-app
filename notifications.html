@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiet Hours Settings</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</head>
+
+<body>
+
+<header>Quiet Hours</header>
+
+<div id="notifications-container"></div>
+
+<script>
+let subs = JSON.parse(localStorage.getItem("quietHours")) || [];
+
+if (subs.length === 0) {
+  document.getElementById("notifications-container").innerHTML = `
+    <div class="card">
+      <p>You are not subscribed to any Quiet Hours notifications.</p>
+    </div>`;
+} else {
+  subs.forEach(placeName => {
+    document.getElementById("notifications-container").innerHTML += `
+      <div class="card">
+        <h3>${placeName}</h3>
+        <button onclick="removeSub('${placeName}')">Unsubscribe</button>
+      </div>
+    `;
+  });
+}
+
+function removeSub(name) {
+  let newSubs = subs.filter(item => item !== name);
+  localStorage.setItem("quietHours", JSON.stringify(newSubs));
+  alert(`Unsubscribed from ${name}!`);
+  location.reload();
+}
+</script>
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="list.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+</body>
+</html>

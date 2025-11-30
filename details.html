@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Details</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</head>
+
+<body>
+<header>Details</header>
+
+<div id="details"></div>
+
+<script>
+// Read ?id= value from URL
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+const place = studyPlaces.find(p => p.id === id);
+
+document.getElementById("details").innerHTML = `
+  <div class="card">
+    <img src="${place.img}">
+    <h2>${place.name}</h2>
+    <p>${place.description}</p>
+
+    <p><strong>Noise Level:</strong> ${place.noise}</p>
+    <p><strong>Crowdedness:</strong> ${place.crowdedness}</p>
+
+    <button onclick="toggleFavorite(${place.id})">Add to Favorites</button>
+    <button onclick="toggleQuietHours('${place.name}')">Quiet Hours</button>
+    
+    <a href="review.html?id=${place.id}">
+      <button>Write a Review</button>
+    </a>
+  </div>`;
+</script>
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="list.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+</body>
+</html>

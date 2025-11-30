@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write a Review</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js"></script>
+</head>
+
+<body>
+
+<header>Write a Review</header>
+
+<div id="review-container" class="card"></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const id = parseInt(params.get("id"));
+const place = studyPlaces.find(p => p.id === id);
+
+document.getElementById("review-container").innerHTML = `
+  <h2>Review for: ${place.name}</h2>
+
+  <label><strong>Rating:</strong></label><br>
+  <select id="rating" style="padding: 8px; margin-top: 5px;">
+    <option value="5">⭐⭐⭐⭐⭐</option>
+    <option value="4">⭐⭐⭐⭐</option>
+    <option value="3">⭐⭐⭐</option>
+    <option value="2">⭐⭐</option>
+    <option value="1">⭐</option>
+  </select>
+
+  <br><br>
+
+  <label><strong>Your Review:</strong></label>
+  <textarea id="reviewText" rows="5" style="width: 100%; margin-top: 5px; padding: 8px;"></textarea>
+
+  <button onclick="submitReview()">Submit Review</button>
+`;
+
+function submitReview() {
+  const rating = document.getElementById("rating").value;
+  const text = document.getElementById("reviewText").value;
+
+  if (text.trim() === "") {
+    alert("Please write something in your review!");
+    return;
+  }
+
+  alert("Thanks! Your review has been submitted.");
+  window.location.href = "details.html?id=" + id;
+}
+</script>
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="list.html">Browse</a>
+  <a href="favorites.html">Favorites</a>
+  <a href="profile.html">Profile</a>
+</div>
+
+</body>
+</html>

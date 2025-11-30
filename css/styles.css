@@ -1,0 +1,55 @@
+/* css/styles.css */
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fafafa;
+}
+
+header {
+  padding: 15px;
+  background: #6200ee;
+  color: white;
+  font-size: 20px;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  margin: 15px;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #6200ee;
+  color: white;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.navbar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background: white;
+  display: flex;
+  border-top: 1px solid #ccc;
+}
+
+.navbar a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+}
